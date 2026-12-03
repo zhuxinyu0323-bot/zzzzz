@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="ZZ 电竞 RANDOM DRAW — 为每一场电竞赛事，开启公平、公开、炫酷的随机抽签。">
+  <title>ZZ 电竞 RANDOM DRAW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="ZZ 电竞首页"><span class="brand-mark">ZZ<span>•</span></span><span class="brand-copy">ARENA <b>DRAW SYSTEM</b></span></a>
+    <nav><a class="nav-link active" href="#draw">抽签中心</a><a class="nav-link" href="#bracket">淘汰赛</a><a class="nav-link" href="#records">公开记录</a></nav>
+    <button class="live-pill" id="connectionPill"><i></i><span>本地演示</span></button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span>公平 · 公开 · 热血开战</div>
+        <h1>ZZ 电竞<br><span>RANDOM DRAW</span></h1>
+        <p>让命运在聚光灯下揭晓。即刻开启你的电竞赛事抽签。</p>
+        <div class="hero-tags"><span>✳ 真随机算法</span><span>◈ 结果可验证</span><span>↗ 直播就绪</span></div>
+      </div>
+      <div class="hero-art" aria-label="16 支战队的抽签视觉图"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="orbit-core"><span>ZZ</span><b>DRAW<br>ENGINE</b></div><div class="orbit-node n1">16</div><div class="orbit-node n2">VS</div><div class="orbit-node n3">8</div><div class="orbit-node n4">⚡</div><div class="art-caption">THE STAGE IS YOURS <span>● LIVE READY</span></div></div>
+      <div class="hero-index">01 <span>/ 03</span></div>
+    </section>
+
+    <section class="workspace" id="draw">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>抽签控制台</div><h2>赛事<span>抽签</span></h2></div><div class="heading-right"><span class="step-label"><b>01</b> / 03 — TEAM ENTRY</span></div></div>
+      <div class="draw-layout">
+        <aside class="entry-panel panel">
+          <div class="panel-title"><div><span class="number-badge">01</span><div><h3>录入战队</h3><p>准备好 16 支队伍，冠军之路由此开启。</p></div></div><span class="count-chip" id="teamCount">00 <small>/ 16</small></span></div>
+          <label class="field-label" for="eventName">赛事名称</label><input class="text-input" id="eventName" maxlength="48" placeholder="例如：ZZ 邀请赛 · S1" value="ZZ 电竞邀请赛">
+          <div class="team-list" id="teamList" aria-label="战队名称列表"></div>
+          <div class="batch-area"><label class="field-label" for="batchInput">批量粘贴</label><textarea id="batchInput" rows="3" placeholder="每行一个队名，也支持空格、逗号分隔"></textarea><button class="subtle-button" id="importBtn">＋ 导入队名</button></div>
+          <div class="entry-actions"><button class="text-button" id="clearBtn">清空名单</button><button class="text-button" id="demoBtn">载入示例队伍</button></div>
+          <div class="entry-note"><span>ⓘ</span> 队名顺序不会影响抽签公平性。支持最多 64 支战队。</div>
+        </aside>
+
+        <section class="stage-panel panel" aria-live="polite">
+          <div class="stage-topline"><span class="stage-kicker">THE DRAW STAGE</span><span class="stage-round" id="stageStatus">等待队伍就位 <i>●</i></span></div>
+          <div class="draw-stage" id="drawStage"><div class="stage-grid"></div><div class="stage-ring"></div><div class="stage-ring ring-b"></div><div class="stage-crosshair">✳</div><div class="stage-message" id="stageMessage"><span class="stage-icon">✳</span><b>准备开始抽签</b><small>16 支战队 · 8 场首轮对决</small></div><div class="match-reveal" id="matchReveal"></div><div class="stage-flash"></div></div>
+          <div class="stage-footer"><div class="random-proof"><span class="proof-icon">◈</span><div><b>CRYPTOGRAPHIC SHUFFLE</b><small>使用浏览器安全随机源生成</small></div></div><button class="draw-button" id="drawBtn"><span class="draw-btn-icon">✳</span><span id="drawBtnText">开始随机抽签</span><span class="button-arrow">↗</span></button></div>
+          <div class="stage-locked" id="lockBanner" hidden><span>🔒</span><div><b>抽签结果已锁定</b><small>锁定校验码：<code id="lockHash"></code></small></div><span class="locked-badge">LOCKED</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="results-section" id="bracket">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>通往冠军之路</div><h2>淘汰赛<span>对阵图</span></h2></div><div class="bracket-tools"><span class="bracket-state" id="bracketState">等待抽签结果</span><button class="outline-button" id="exportBtn" disabled>↓ 导出对阵图</button></div></div>
+      <div class="bracket-shell panel" id="bracketShell"><div class="bracket-placeholder"><div class="placeholder-mark">◈</div><b>对阵图即将揭晓</b><span>完成随机抽签后，16 强晋级之路将在此展开。</span></div></div>
+      <div class="bracket-hint" id="bracketHint" hidden><span>✦</span> 点击对阵卡片中的队伍，记录胜者并推进淘汰赛。<span class="hint-right">首轮比赛 · 8 场对决</span></div>
+    </section>
+
+    <section class="records-section" id="records">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>赛事档案馆</div><h2>公开<span>抽签记录</span></h2></div><div class="heading-right"><span class="record-live"><i></i> 任何人均可查看</span></div></div>
+      <div class="records-panel panel"><div class="records-head"><div><h3>RECENT DRAWS</h3><p>已完成并锁定的赛事抽签</p></div><button class="text-button" id="refreshRecords">↻ 刷新</button></div><div id="recordsList" class="records-list"><div class="records-empty"><span>◷</span><b>还没有公开赛事记录</b><small>完成一场抽签并锁定结果后，记录将显示在这里。</small></div></div></div>
+    </section>
+    <footer><a class="footer-brand" href="#top">ZZ<span>•</span></a><span>ZZ 电竞 RANDOM DRAW</span><span class="footer-center">MADE FOR THE ARENA</span><span class="footer-version">v1.0 · 16 TEAMS</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="confirmModal" hidden><div class="confirm-card"><div class="confirm-icon">🔒</div><h3>锁定本场抽签？</h3><p>锁定后无法重抽或更改队伍。结果将发布至公开赛事记录，并生成校验码。</p><div class="modal-actions"><button class="outline-button" id="cancelLock">再检查一下</button><button class="draw-button compact" id="confirmLock">确认锁定</button></div></div></div>
+  <style>.record-detail{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;padding:6px 0 2px}.record-detail[hidden]{display:none}.record-detail span{font-size:9px;color:#b6b1c4;background:#0b0b16;border:1px solid #29263c;border-radius:4px;padding:7px 9px}.record-detail b{color:#7bcaff;font:700 9px 'Barlow Condensed',sans-serif;margin:0 4px}</style>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
+
