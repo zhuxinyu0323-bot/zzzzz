@@ -1,8 +1,8 @@
-// Supabase 可选配置。未填写时网站使用当前浏览器的本地记录。
-// 发布公开记录前，请创建 supabase/schema.sql 中的数据表并填入项目 URL 与 anon key。
+// ZZ 电竞 RANDOM DRAW 的公共记录库配置。
+// 此 key 是设计为公开放在浏览器中的 publishable key；数据安全由数据库的 RLS 与权限策略保障。
 window.ZZ_DRAW_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://gguvrisoulpjryokxqyy.supabase.co",
+  supabaseAnonKey: "sb_publishable_fjcHDnlRdGYkgxM6QKEHxQ_0sRVC21d",
   maxTeams: 16
 };
 
