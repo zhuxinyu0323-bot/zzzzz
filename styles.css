@@ -3,3 +3,57 @@
 @media(max-width:760px){.topbar{height:62px}.topbar nav{gap:16px}.nav-link{font-size:10px}.live-pill{font-size:0;padding:8px}.live-pill i{margin:0}.brand-mark{font-size:26px}.brand-copy{font-size:12px}.hero{grid-template-columns:1fr;padding-top:57px;padding-bottom:35px;min-height:auto}.hero-art{height:230px;transform:scale(.8);margin-top:6px}.hero-index{right:5%;bottom:17px}.hero-tags{gap:12px;font-size:9px}.section-heading h2{font-size:23px}.draw-layout{grid-template-columns:1fr}.team-list{max-height:190px}.stage-panel{min-height:480px}.draw-stage{min-height:330px}.results-section{padding-top:58px}.records-section{padding-top:55px}.bracket-tools{gap:7px}.bracket-state{display:none}.record-row{gap:10px}.footer-center{display:none}.footer-version{margin-left:auto}}
 @media(max-width:460px){.topbar{padding:0 15px}.topbar nav{gap:12px}.topbar nav a:last-child{display:none}.brand{gap:7px}.brand-copy{font-size:10px}.hero,.workspace,.results-section,.records-section{padding-left:16px;padding-right:16px}.hero h1{font-size:58px}.hero-tags{flex-wrap:wrap;gap:8px 15px}.stage-footer{padding:13px;gap:8px}.random-proof b{font-size:8px}.random-proof small{font-size:7px}.draw-button{padding:10px;font-size:10px;gap:6px}.stage-locked{padding:10px}.section-heading{align-items:center}.step-label{font-size:8px}.bracket-tools .outline-button{font-size:9px;padding:8px}.records-panel{padding:14px}footer{padding-left:16px;padding-right:16px}}
 
+/* ZZ ARENA identity pass: broadcast HUD, team colors and arena lighting. */
+:root{--zz-violet:#b34cff;--zz-electric:#43c7ff;--zz-ice:#a7f3ff}
+body{background:radial-gradient(ellipse at 50% -16%,#21103c 0,transparent 45%),linear-gradient(180deg,#080811 0%,#0b0b16 52%,#080a12 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14;background-image:linear-gradient(#6c5aa50a 1px,transparent 1px),linear-gradient(90deg,#6c5aa50a 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 76%)}
+.topbar{max-width:1440px;border-bottom-color:#a15bff2b;background:linear-gradient(90deg,#100b1b99,#09091455 45%,#080c1799)}
+.brand-mark{position:relative;width:42px;height:42px;display:grid;place-items:center;font-size:25px;letter-spacing:-3px;background:linear-gradient(145deg,#6b2d98,#161225 64%);border:1px solid #c166ff88;clip-path:polygon(14% 0,86% 0,100% 20%,91% 77%,50% 100%,9% 77%,0 20%);filter:drop-shadow(0 0 10px #9c42df77)}
+.brand-mark span{position:absolute;right:4px;top:2px;font-size:12px}
+.brand-copy{font-size:15px;letter-spacing:2px}.brand-copy b{color:#a69ab9;letter-spacing:2.5px}
+.hero{isolation:isolate;max-width:1380px;margin-bottom:30px;padding-top:75px;padding-bottom:78px;background:radial-gradient(ellipse at 76% 48%,#2b10493b,transparent 38%),linear-gradient(105deg,#100b1b88,transparent 61%)}
+.hero:before{content:"";position:absolute;inset:24px 0 12px;border:1px solid #a451ee26;clip-path:polygon(0 0,78% 0,100% 18%,100% 100%,22% 100%,0 82%);pointer-events:none;z-index:-1}
+.hero:after{content:"ZZ / ESPORTS";position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;color:#c37aff13;font:900 82px var(--display);letter-spacing:8px;pointer-events:none;z-index:-1}
+.brand-chip{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:6px 10px 6px 6px;border:1px solid #a855f749;background:linear-gradient(90deg,#a855f71d,#24123466);color:#c9bdd9;font:700 9px var(--display);letter-spacing:1.7px;clip-path:polygon(0 0,100% 0,100% 72%,92% 100%,0 100%)}
+.brand-chip>span{display:grid;place-items:center;width:22px;height:22px;background:linear-gradient(145deg,#a93cf1,#4546c4);color:white;font:900 13px var(--display);clip-path:polygon(15% 0,85% 0,100% 18%,87% 82%,50% 100%,13% 82%,0 18%)}
+.brand-chip b{margin-left:7px;color:#78d8ff;font-size:8px}
+.hero h1{margin-top:16px;text-shadow:0 8px 42px #7e35c344}.hero h1 span{filter:drop-shadow(0 0 22px #8b4cd833)}
+.hero-art{height:320px;max-width:470px;filter:drop-shadow(0 25px 50px #0009)}
+.arena-frame{position:absolute;inset:28px 12px 27px;border:1px solid #aa55e43b;background:linear-gradient(135deg,#20122f66,#080d19b3 50%,#10152b88);clip-path:polygon(7% 0,94% 0,100% 11%,100% 86%,92% 100%,6% 100%,0 88%,0 12%);box-shadow:inset 0 0 55px #7136aa24}
+.arena-frame:before,.arena-frame:after{content:"";position:absolute;width:70px;height:2px;background:linear-gradient(90deg,var(--zz-violet),var(--zz-electric));box-shadow:0 0 15px #ba56ff99}
+.arena-frame:before{top:0;left:24px}.arena-frame:after{right:24px;bottom:0;transform:rotate(180deg)}
+.arena-scanline{position:absolute;inset:42px 26px;background:repeating-linear-gradient(180deg,transparent 0 5px,#c38aff07 6px 7px);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);pointer-events:none}
+.orbit{border-color:#b74cff42;box-shadow:0 0 34px #9b37de14,inset 0 0 38px #872adc12}
+.orbit-1{border-style:dashed;animation:arena-drift 40s linear infinite}.orbit-2{border-color:#35bbff47}.orbit-3{border-color:#b34cff2e}
+.orbit-core{width:132px;height:132px;background:radial-gradient(circle at 35% 22%,#49306b,#141322 66%,#09111f);border:1px solid #ce74ff;box-shadow:0 0 18px #c24cff55,0 0 58px #8f3fea44,inset 0 0 32px #46baff33;position:relative}
+.orbit-core:before{content:"";position:absolute;inset:-7px;border:1px solid #5fcdff66;clip-path:polygon(0 0,28% 0,28% 3%,3% 3%,3% 28%,0 28%,0 0,100% 0,100% 28%,97% 28%,97% 3%,72% 3%,72% 0,100% 0,100% 100%,72% 100%,72% 97%,97% 97%,97% 72%,100% 72%,100% 100%,0 100%,0 72%,3% 72%,3% 97%,28% 97%,28% 100%,0 100%)}
+.orbit-core span{font-size:48px;text-shadow:0 0 20px #bd6affaa}.orbit-core b{font-size:8px;letter-spacing:3px}.orbit-core i{font:700 7px var(--display);font-style:normal;letter-spacing:1.5px;color:#53ceff;margin-top:7px}
+.orbit-node{width:36px;height:36px;background:linear-gradient(145deg,#271438,#0b111e);border-color:#ca6dffb8;box-shadow:0 0 20px #a544e855;font-size:13px}
+.n2{color:#9ce9ff;border-color:#49c7ffb8;box-shadow:0 0 20px #32bfff55}.n4{color:#ffd06a;text-shadow:0 0 12px #ffb83d}
+.arena-readout{position:absolute;z-index:2;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;font:700 8px var(--display);letter-spacing:1.3px;color:#827997}
+.arena-readout b{color:#e5d9f2;font-size:9px}.arena-readout i{color:var(--zz-electric);font-style:normal}.readout-top{top:46px}.readout-bottom{bottom:44px}
+.art-caption{bottom:9px;left:50%;transform:translateX(-50%);width:max-content;font-size:8px;letter-spacing:2.2px;color:#b8aacd}
+.hero-index{color:#d2a4ff}.workspace,.results-section,.records-section{position:relative}
+.section-heading{margin-bottom:20px}.section-heading h2{font-size:30px;text-shadow:0 4px 20px #000}.section-heading h2 span{color:#c89bff}
+.panel{background:linear-gradient(145deg,#151322f5,#0c0d17f7 62%,#111021);border-color:#aa63e72b;box-shadow:0 18px 48px #0004,inset 0 1px #ffffff0a;position:relative}
+.entry-panel:before,.stage-panel:before,.records-panel:before{content:"";position:absolute;left:0;top:0;width:56px;height:2px;background:linear-gradient(90deg,var(--zz-violet),transparent);box-shadow:0 0 14px #bb53ff77}
+.number-badge{border-radius:4px;background:linear-gradient(145deg,#63289a55,#29255466);color:#e0b7ff;border-color:#c06bff66;box-shadow:0 0 16px #a843f51a}
+.count-chip{color:#e5caff;text-shadow:0 0 16px #b44dff55}
+.team-row{border-color:#34304a;background:linear-gradient(100deg,#0c0c18,#11101d)}.team-row:focus-within{border-color:#b157f1;box-shadow:0 0 14px #a438e62b}.team-row .team-num{color:#63cfff}
+.text-input,textarea{border-color:#343047;background:linear-gradient(120deg,#0a0a14,#11101d)}
+.stage-panel{border-color:#9d55e749}.stage-topline{background:linear-gradient(90deg,#21132c,#10111c 55%,#0d1524)}.stage-kicker{color:#d1b2e8}.stage-round i{color:#6df3b5;text-shadow:0 0 10px #70ffad}
+.draw-stage{background:radial-gradient(ellipse at 50% 48%,#4a1d7048,transparent 48%),radial-gradient(ellipse at 90% 18%,#07568b22,transparent 40%),#090b15}
+.draw-stage:after{content:"ZZ ARENA / RANDOM DRAW";position:absolute;bottom:14px;left:18px;color:#d1b2f40d;font:900 19px var(--display);letter-spacing:4px}
+.stage-grid{opacity:.75;background-size:28px 28px}.stage-ring{border-color:#bc55ff55;box-shadow:0 0 45px #a427e522,inset 0 0 45px #8a2add16}.ring-b{border-color:#35c6ff47}
+.stage-footer{background:linear-gradient(90deg,#171226,#10101d 58%,#101828);border-top-color:#ad59f633}
+.draw-button{background:linear-gradient(105deg,#8d2bd1,#5145d8 55%,#137bc2);border-color:#d47aff;box-shadow:0 0 26px #9b37de55, inset 0 1px #ffffff35}
+.draw-button:hover:not(:disabled){box-shadow:0 0 35px #b546ff77,0 0 70px #217eff22}
+.results-section{padding-top:92px}.bracket-shell{border-color:#8755b13b;background:linear-gradient(140deg,#141321,#0b0d16 70%,#111425)}
+.round-heading{color:#d5bde8;border-bottom-color:#b55af62d}.round-heading span{color:#72d9ff}.match-card{border-color:#37304e;background:linear-gradient(130deg,#11101c,#0b0d17)}
+.match-card:hover{border-color:#9955d67a;box-shadow:0 0 20px #8d42c41a}.match-team.winner{background:linear-gradient(90deg,#21372a,#14261d);color:#a7ffbf;box-shadow:inset 2px 0 #72f19c}.final-card{background:linear-gradient(130deg,#291941,#10152a);border-color:#b366ea88;box-shadow:0 0 24px #923bcc1c}
+.records-panel{border-color:#4c3e674f}.records-head h3{color:#d9c5ee}.record-row:hover{background:linear-gradient(90deg,#a44bff0d,transparent)}.record-title{color:#f0e8fb}.record-count{color:#72d5ff}.record-status{color:#9af5b2;border-color:#75e89544}
+footer{border-top-color:#a755ed35}.footer-brand{font-size:25px;color:#dab1ff;text-shadow:0 0 14px #ac51e94a}
+@keyframes arena-drift{to{transform:rotate(338deg)}}
+@media(max-width:760px){.hero{margin-bottom:12px;padding-top:52px}.hero:after{font-size:56px;right:-2px}.hero-art{max-width:450px}.section-heading h2{font-size:25px}}
+@media(max-width:460px){.hero:before{inset:10px 0}.brand-chip{margin-top:18px}.hero-art{height:280px;transform:scale(.88);transform-origin:center top;margin-bottom:-30px}.arena-readout{left:26px;right:26px;font-size:7px}.arena-readout b{font-size:8px}.readout-top{top:44px}.readout-bottom{bottom:42px}.art-caption{bottom:9px}.stage-locked{flex-wrap:wrap}.locked-badge{margin-left:auto}}
+
