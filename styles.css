@@ -70,3 +70,11 @@ footer{border-top-color:#a755ed35}.footer-brand{font-size:25px;color:#dab1ff;tex
 @media(max-width:760px){.brand-badge{width:110px}.brand-contact{padding:0 4%}.brand-contact-frame{min-height:0;padding:26px 10px 8px}}
 @media(max-width:460px){.brand-badge{width:92px}.brand-copy{font-size:9px}.hero-art{height:auto;width:100%;transform:none;margin:8px auto 0}.brand-night-art{border-radius:5px}.brand-contact{padding:0 16px}.brand-contact-kicker{font-size:7px;left:12px;top:10px}.brand-contact-frame img{width:100%}}
 
+/* Coordinated hero wordmark cropped from the supplied dot-free ZZ artwork. */
+.hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:6px;line-height:1;margin-top:18px;margin-bottom:19px}
+.hero h1 .zz-title-wordmark{display:block;flex:none;width:min(540px,100%);aspect-ratio:4.45;background:url('assets/zz-brand-footer.png') 50% 36%/200% auto no-repeat;font-size:0;letter-spacing:0;color:transparent;filter:drop-shadow(0 4px 16px #a847f033)}
+.hero h1 .draw-title{display:block;font-size:clamp(45px,5.2vw,68px);line-height:.95;letter-spacing:1.6px}
+.brand-contact-frame img{width:min(100%,900px)}
+@media(max-width:760px){.hero h1 .zz-title-wordmark{width:min(520px,100%)}.hero h1 .draw-title{font-size:clamp(41px,8vw,58px)}}
+@media(max-width:460px){.hero h1{gap:4px}.hero h1 .zz-title-wordmark{width:min(360px,100%)}.hero h1 .draw-title{font-size:clamp(36px,10vw,48px)}}
+
