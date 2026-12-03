@@ -72,7 +72,7 @@ footer{border-top-color:#a755ed35}.footer-brand{font-size:25px;color:#dab1ff;tex
 
 /* Coordinated hero wordmark cropped from the supplied dot-free ZZ artwork. */
 .hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:6px;line-height:1;margin-top:18px;margin-bottom:19px}
-.hero h1 .zz-title-wordmark{display:block;flex:none;width:min(540px,100%);aspect-ratio:4.84;background:url('assets/zz-title-wordmark.png') center/100% 100% no-repeat;font-size:0;letter-spacing:0;color:transparent;filter:drop-shadow(0 4px 16px #a847f033)}
+.hero h1 .zz-title-wordmark{display:block;flex:none;width:min(540px,100%);aspect-ratio:4.84;background:url('assets/zz-title-wordmark.png') center/100% 100% no-repeat;background-clip:border-box;-webkit-background-clip:border-box;font-size:0;letter-spacing:0;color:transparent;filter:drop-shadow(0 4px 16px #a847f033)}
 .hero h1 .draw-title{display:block;font-size:clamp(45px,5.2vw,68px);line-height:.95;letter-spacing:1.6px}
 .brand-contact-frame img{width:min(100%,900px)}
 @media(max-width:760px){.hero h1 .zz-title-wordmark{width:min(520px,100%)}.hero h1 .draw-title{font-size:clamp(41px,8vw,58px)}}
