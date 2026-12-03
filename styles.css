@@ -57,3 +57,16 @@ footer{border-top-color:#a755ed35}.footer-brand{font-size:25px;color:#dab1ff;tex
 @media(max-width:760px){.hero{margin-bottom:12px;padding-top:52px}.hero:after{font-size:56px;right:-2px}.hero-art{max-width:450px}.section-heading h2{font-size:25px}}
 @media(max-width:460px){.hero:before{inset:10px 0}.brand-chip{margin-top:18px}.hero-art{height:280px;transform:scale(.88);transform-origin:center top;margin-bottom:-30px}.arena-readout{left:26px;right:26px;font-size:7px}.arena-readout b{font-size:8px}.readout-top{top:44px}.readout-bottom{bottom:42px}.art-caption{bottom:9px}.stage-locked{flex-wrap:wrap}.locked-badge{margin-left:auto}}
 
+/* User supplied ZZ brand artwork */
+.brand-badge{display:block;width:128px;height:auto;object-fit:contain;filter:drop-shadow(0 0 12px #a847f044)}
+.hero-art{height:auto;min-height:0;max-width:560px;width:100%;filter:none;overflow:visible}
+.brand-night-art{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border:1px solid #43c7ff66;border-radius:8px;box-shadow:0 0 24px #b34cff2b,0 0 64px #188bd522;clip-path:polygon(2% 0,98% 0,100% 8%,100% 92%,98% 100%,2% 100%,0 92%,0 8%)}
+.brand-contact{max-width:1280px;margin:0 auto 36px;padding:0 26px}
+.brand-contact-frame{position:relative;display:flex;align-items:center;justify-content:center;min-height:120px;padding:10px 24px;background:radial-gradient(ellipse at 50% 50%,#28123999,transparent 65%),linear-gradient(110deg,#11101d,#0b0c16);border:1px solid #a855f733;border-radius:8px;overflow:hidden}
+.brand-contact-frame:before,.brand-contact-frame:after{content:"";position:absolute;width:80px;height:1px;background:linear-gradient(90deg,transparent,#ba52ff,#43c7ff);box-shadow:0 0 12px #ac42ff99}
+.brand-contact-frame:before{top:0;left:24px}.brand-contact-frame:after{bottom:0;right:24px}
+.brand-contact-kicker{position:absolute;left:20px;top:14px;color:#82dfff;font:700 8px var(--display);letter-spacing:1.8px}
+.brand-contact-frame img{display:block;width:min(100%,760px);height:auto;filter:drop-shadow(0 0 17px #a23ef344)}
+@media(max-width:760px){.brand-badge{width:110px}.brand-contact{padding:0 4%}.brand-contact-frame{min-height:0;padding:26px 10px 8px}}
+@media(max-width:460px){.brand-badge{width:92px}.brand-copy{font-size:9px}.hero-art{height:auto;width:100%;transform:none;margin:8px auto 0}.brand-night-art{border-radius:5px}.brand-contact{padding:0 16px}.brand-contact-kicker{font-size:7px;left:12px;top:10px}.brand-contact-frame img{width:100%}}
+

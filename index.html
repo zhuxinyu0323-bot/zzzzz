@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="ZZ 电竞首页"><span class="brand-mark">ZZ<span>•</span></span><span class="brand-copy">ARENA <b>DRAW SYSTEM</b></span></a>
+    <a class="brand" href="#top" aria-label="ZZ 电竞首页"><img class="brand-badge" src="assets/zz-brand-badge.jpg" alt="ZZ 电竞霓虹徽章"><span class="brand-copy">ARENA <b>DRAW SYSTEM</b></span></a>
     <nav><a class="nav-link active" href="#draw">抽签中心</a><a class="nav-link" href="#bracket">淘汰赛</a><a class="nav-link" href="#records">公开记录</a></nav>
     <button class="live-pill" id="connectionPill"><i></i><span>本地演示</span></button>
   </header>
@@ -25,7 +25,7 @@
         <p>让命运在聚光灯下揭晓。即刻开启你的电竞赛事抽签。</p>
         <div class="hero-tags"><span>✳ 真随机算法</span><span>◈ 结果可验证</span><span>↗ 直播就绪</span></div>
       </div>
-      <div class="hero-art" aria-label="ZZ 电竞赛事舞台与 16 强对阵视觉"><div class="arena-frame"></div><div class="arena-scanline"></div><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><div class="orbit-core"><span>ZZ</span><b>DRAW<br>ENGINE</b><i>ARENA · 01</i></div><div class="orbit-node n1">16</div><div class="orbit-node n2">VS</div><div class="orbit-node n3">8</div><div class="orbit-node n4">⚡</div><div class="arena-readout readout-top"><span>TOURNAMENT SYSTEM</span><b>RANDOM / 01</b></div><div class="arena-readout readout-bottom"><span>CHAMPIONSHIP ROUTE</span><b>16 TEAMS <i>→</i> 01 WINNER</b></div><div class="art-caption">THE STAGE IS YOURS <span>● LIVE READY</span></div></div>
+      <div class="hero-art" aria-label="ZZ 电竞之夜品牌主视觉"><img class="brand-night-art" src="assets/zz-arena-night.jpg" alt="ZZ 电竞霓虹电竞之夜：皇冠 ZZ 标志、单双灵活陪玩主题与电竞设备赛场"></div>
       <div class="hero-index">01 <span>/ 03</span></div>
     </section>
 
@@ -60,6 +60,7 @@
       <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>赛事档案馆</div><h2>公开<span>抽签记录</span></h2></div><div class="heading-right"><span class="record-live"><i></i> 任何人均可查看</span></div></div>
       <div class="records-panel panel"><div class="records-head"><div><h3>RECENT DRAWS</h3><p>已完成并锁定的赛事抽签</p></div><button class="text-button" id="refreshRecords">↻ 刷新</button></div><div id="recordsList" class="records-list"><div class="records-empty"><span>◷</span><b>还没有公开赛事记录</b><small>完成一场抽签并锁定结果后，记录将显示在这里。</small></div></div></div>
     </section>
+    <section class="brand-contact" aria-label="ZZ 电竞品牌横幅"><div class="brand-contact-frame"><span class="brand-contact-kicker">ZZ ESPORTS · COMMUNITY</span><img src="assets/zz-brand-banner.jpg" alt="ZZ 电竞单双灵活陪玩品牌横幅，客服 V：Zzzii83"></div></section>
     <footer><a class="footer-brand" href="#top">ZZ<span>•</span></a><span>ZZ 电竞 RANDOM DRAW</span><span class="footer-center">MADE FOR THE ARENA</span><span class="footer-version">v1.0 · 16 TEAMS</span></footer>
   </main>
   <div class="toast" id="toast" role="status"></div>
