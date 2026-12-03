@@ -37,7 +37,7 @@ create policy "Anyone can publish locked draw records" on public.draw_records
     and length(lock_hash) = 64
   );
 
+revoke all on public.draw_records from anon, authenticated;
 grant select, insert on public.draw_records to anon, authenticated;
-revoke update, delete on public.draw_records from anon, authenticated;
 grant usage, select on sequence public.draw_records_id_seq to anon, authenticated;
 
