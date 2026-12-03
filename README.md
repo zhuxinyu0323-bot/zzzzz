@@ -9,7 +9,7 @@
 - 使用浏览器 Web Crypto 安全随机源与 Fisher–Yates 洗牌生成对阵。
 - 自动生成 16 强、八强、半决赛、决赛淘汰赛图，可逐场点击记录胜者。
 - 锁定按钮确认后冻结编辑，保存结果并生成 SHA-256 校验码。
-- 导出 PNG 对阵图；锁定记录默认保存在当前浏览器，也可配置 Supabase 公共赛事档案。
+- 导出 PNG 对阵图；已接入 Supabase，锁定赛事可供所有访客查看。
 - 预留 2–64 队配置项与数据库容量，方便未来扩大赛事规模。
 
 ## 第一步：本地试用
@@ -33,19 +33,20 @@ python -m http.server 8000
 7. 清空名单后，用批量粘贴输入 16 行队名并导入；检查队名、队数和再次抽签。
 8. 缩窄浏览器窗口，检查手机布局及对阵图横向滚动。
 
-## 第三步：启用跨设备公开记录
+## 第三步：跨设备公开记录
 
-默认本地演示记录仅存在于当前浏览器。要让所有访客看到同一份公开记录：
+线上站点已连接到 Supabase 项目 `zz-esports-random-draw`（东京区域）。所有访客可读取赛事记录；浏览器只可插入新记录，不能更新或删除已发布记录。项目设置保存在 `config.js`。
 
-1. 创建一个 Supabase 项目。
-2. 在 Supabase 的 SQL Editor 运行 `supabase/schema.sql`。
-3. 在 Supabase Project Settings → API 中复制 Project URL 和 `anon` key。**不要使用 `service_role` key**。
-4. 在 `config.js` 填入：
+若要在自己的 Supabase 项目中重建：
+
+1. 在 Supabase SQL Editor 运行 `supabase/schema.sql`。
+2. 在 Supabase Project Settings → API 中复制 Project URL 和 publishable key。**不要使用 `service_role` key**。
+3. 在 `config.js` 填入：
 
 ```js
 window.ZZ_DRAW_CONFIG = {
   supabaseUrl: "https://你的项目.supabase.co",
-  supabaseAnonKey: "你的公开 anon key",
+  supabaseAnonKey: "你的公开 publishable key",
   maxTeams: 16
 };
 ```
