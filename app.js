@@ -33,12 +33,21 @@
   function parseBatch(text){return text.split(/[\n\r,，、;；\t ]+/).map(x=>x.trim()).filter(Boolean)}
   function normalizeMatchups(teams){return Array.from({length:teams.length/2},(_,i)=>({teams:[teams[2*i],teams[2*i+1]],winner:null}))}
   function setStageMessage(title,sub){els.message.innerHTML=`<span class="stage-icon">✳</span><b>${escapeHtml(title)}</b><small>${escapeHtml(sub)}</small>`}
+  const sourceNote = document.createElement('div');
+  sourceNote.className = 'entry-note';
+  sourceNote.hidden = true;
+  els.list.before(sourceNote);
   function renderControls(){
     const busy = state.animation || els.confirm.disabled;
     picker.disabled = busy;
     for(const input of [els.event,els.batch,els.import,els.clear,els.demo,...els.list.querySelectorAll('input')]){
       input.disabled = state.locked || busy;
     }
+    if(state.source){
+      for(const input of [els.event,els.batch,els.import,els.demo,...els.list.querySelectorAll('input')])input.disabled=true;
+    }
+    sourceNote.hidden=!state.source;
+    sourceNote.textContent=state.source ? '晋级名单来源 · '+state.event+' · 十六强校验 '+state.source.slice(0,12) : '';
     updateCount();
     if(busy)els.draw.disabled = true;
   }
@@ -111,9 +120,81 @@
     await loadRecords();
     return published;
   }
-  async function loadRecords(){els.pill.querySelector('span').textContent=configReady()?'公开云端':'本地演示';let records=[];if(configReady()){try{records=await supabaseRequest('draw_records?select=id,event_name,team_count,teams,matches,progress,locked_at,lock_hash&order=locked_at.desc&limit=30')}catch(e){console.warn(e);records=getLocalRecords();toast('暂时无法连接公开记录服务，显示本地记录')}}else records=getLocalRecords();const history=new Map([...getLocalRecords(),...records].map(r=>[r.lock_hash,r]));records=[...history.values()].sort((a,b)=>new Date(b.locked_at)-new Date(a.locked_at));if(!records.length){els.records.innerHTML='<div class="records-empty"><span>◷</span><b>还没有公开赛事记录</b><small>完成一场抽签并锁定结果后，记录将显示在这里。</small></div>';return}els.records.innerHTML=records.map((r,i)=>`<article class="record-row"><div><div class="record-title">${escapeHtml(r.event_name||'ZZ 电竞赛事')}</div><div class="record-meta">${escapeHtml(new Date(r.locked_at).toLocaleString('zh-CN'))} · 校验 ${escapeHtml((r.lock_hash||'').slice(0,12))}…</div></div><div class="record-count">${ROUND_NAMES[r.team_count]||''} · ${escapeHtml(r.team_count||16)} TEAMS</div><button class="record-status" data-record="${i}">查看对阵</button><div class="record-detail" id="recordDetail${i}" hidden><span>SHA-256 ${escapeHtml(r.lock_hash||'')}</span>${(r.matches||[]).map((m,j)=>`<span>${String(j+1).padStart(2,'0')}　${escapeHtml(m.teams?.[0]||'')} <b>VS</b> ${escapeHtml(m.teams?.[1]||'')}</span>`).join('')}</div></article>`).join('');els.records.querySelectorAll('[data-record]').forEach(b=>b.addEventListener('click',()=>{const detail=$(`recordDetail${b.dataset.record}`);detail.hidden=!detail.hidden;b.textContent=detail.hidden?'查看对阵':'收起对阵'}))}
+  function qualifierMarkup(record){
+    if(record.team_count!==16||!Array.isArray(record.matches)||record.matches.length!==8||
+       !record.matches.every(m=>Array.isArray(m?.teams)&&m.teams.length===2&&m.teams.every(t=>typeof t==='string'&&t.trim()))||
+       new Set(record.matches.flatMap(m=>m.teams.map(t=>t.trim().toLocaleLowerCase()))).size!==16)return '';
+    return `<div class="qualifier-panel" style="flex-basis:100%">
+      <p>每场选择一支晋级队伍，选满 8 支后进入八强抽签。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px">
+        ${record.matches.map((m,i)=>{
+          const winner=record.progress?.[0]?.[i]||m.winner;
+          return `<label class="field-label" style="margin:0">第 ${i+1} 场
+            <select class="text-input" data-qualifier="${i}">
+              <option value="">选择胜队</option>
+              ${m.teams.map((name,j)=>`<option value="${j}" ${name===winner?'selected':''}>${escapeHtml(name)}</option>`).join('')}
+            </select></label>`;
+        }).join('')}
+      </div>
+      <button class="outline-button" style="margin-top:10px" data-advance>带入八强抽签</button>
+    </div>`;
+  }
+  function useQualifiers(record,teams){
+    if(state.animation||els.confirm.disabled){toast('请等待当前操作完成');return}
+    if(teams.length!==8||new Set(teams.map(name=>name.trim().toLocaleLowerCase())).size!==8)return;
+    if(TEAM_COUNT!==8){
+      TEAM_COUNT=8;
+      state=blankState();
+      readSaved();
+    }
+    const same=state.source===record.lock_hash&&teams.every((name,i)=>name===state.teams[i]);
+    if(!same&&state.locked){
+      renderRound();
+      toast('当前八强结果已锁定。如需另开一场，请先创建新赛事。');
+    }else if(same){
+      renderRound();
+    }else{
+      if((state.matches||state.teams.some(name=>name.trim()))&&!window.confirm('用这 8 支晋级队伍替换当前未锁定的八强名单和对阵？')){
+        renderRound();
+        return;
+      }
+      state={...blankState(),event:record.event_name||'ZZ 电竞赛事',teams,source:record.lock_hash};
+      save();
+      renderRound();
+      toast('已带入 8 支晋级队伍，可以开始八强抽签。');
+    }
+    localStorage.setItem(STORAGE+':active-round','8');
+    const url=new URL(window.location.href);
+    url.searchParams.set('round','8');
+    window.history.replaceState(null,'',url);
+    $('draw').scrollIntoView({behavior:'smooth'});
+  }
+  function bindQualifiers(detail,record){
+    const button=detail.querySelector('[data-advance]');
+    if(!button)return;
+    const fields=[...detail.querySelectorAll('[data-qualifier]')];
+    const selected=()=>fields.filter(field=>field.value!=='');
+    function update(){
+      button.disabled=selected().length!==8;
+      button.textContent=`带入八强抽签 · ${selected().length}/8`;
+    }
+    fields.forEach(field=>field.addEventListener('change',update));
+    button.addEventListener('click',()=>useQualifiers(record,selected().map(field=>record.matches[Number(field.dataset.qualifier)].teams[Number(field.value)])));
+    update();
+  }
+  async function loadRecords(){els.pill.querySelector('span').textContent=configReady()?'公开云端':'本地演示';let records=[];if(configReady()){try{records=await supabaseRequest('draw_records?select=id,event_name,team_count,teams,matches,progress,locked_at,lock_hash&order=locked_at.desc&limit=30')}catch(e){console.warn(e);records=getLocalRecords();toast('暂时无法连接公开记录服务，显示本地记录')}}else records=getLocalRecords();const history=new Map([...getLocalRecords(),...records].map(r=>[r.lock_hash,r]));records=[...history.values()].sort((a,b)=>new Date(b.locked_at)-new Date(a.locked_at));if(!records.length){els.records.innerHTML='<div class="records-empty"><span>◷</span><b>还没有公开赛事记录</b><small>完成一场抽签并锁定结果后，记录将显示在这里。</small></div>';return}els.records.innerHTML=records.map((r,i)=>`<article class="record-row"><div><div class="record-title">${escapeHtml(r.event_name||'ZZ 电竞赛事')}</div><div class="record-meta">${escapeHtml(new Date(r.locked_at).toLocaleString('zh-CN'))} · 校验 ${escapeHtml((r.lock_hash||'').slice(0,12))}…</div></div><div class="record-count">${ROUND_NAMES[r.team_count]||''} · ${escapeHtml(r.team_count||16)} TEAMS</div><button class="record-status" data-record="${i}">${r.team_count===16?'选晋级队伍':'查看对阵'}</button><div class="record-detail" id="recordDetail${i}" hidden><span>SHA-256 ${escapeHtml(r.lock_hash||'')}</span>${(r.matches||[]).map((m,j)=>`<span>${String(j+1).padStart(2,'0')}　${escapeHtml(m.teams?.[0]||'')} <b>VS</b> ${escapeHtml(m.teams?.[1]||'')}</span>`).join('')}${qualifierMarkup(r)}</div></article>`).join('');els.records.querySelectorAll('[data-record]').forEach(button=>{
+      const record=records[button.dataset.record];
+      const detail=$(`recordDetail${button.dataset.record}`);
+      const openLabel=button.textContent;
+      bindQualifiers(detail,record);
+      button.addEventListener('click',()=>{
+        detail.hidden=!detail.hidden;
+        button.textContent=detail.hidden?openLabel:'收起对阵';
+      });
+    });
+  }
   function exportBracket(){if(!state.matches)return;const rounds=getRounds(),width=2000,height=900,pad=40;const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const c=canvas.getContext('2d');const bg=c.createLinearGradient(0,0,width,height);bg.addColorStop(0,'#0a0915');bg.addColorStop(1,'#10152b');c.fillStyle=bg;c.fillRect(0,0,width,height);c.fillStyle='#aa66ff';c.font='700 13px Arial';c.fillText('ZZ ESPORTS  /  RANDOM DRAW',pad,34);c.fillStyle='#f7f2ff';c.font='800 25px Arial';c.fillText(state.event||'ZZ 电竞赛事',pad,74);c.fillStyle='#77cfff';c.font='600 12px Arial';c.fillText(`${TEAM_COUNT} TEAMS   ·   LOCKED ${state.locked?'✓':''}   ·   ${state.lockedAt?new Date(state.lockedAt).toLocaleString('zh-CN'):'UNLOCKED'}`,pad,99);const names=rounds.map((_,i)=>ROUND_NAMES[TEAM_COUNT/2**i]),left=pad,top=158,gap=50,roundW=(width-2*pad-(rounds.length-1)*gap)/rounds.length,available=680,boxH=65;rounds.forEach((round,ri)=>{const x=left+ri*(roundW+gap);c.fillStyle='#bda0dc';c.font='700 13px Arial';c.fillText(names[ri]||`第 ${ri+1} 轮`,x,top-18);round.forEach((m,mi)=>{const y=top+mi*available/round.length+(available/round.length-boxH)/2;c.fillStyle='#151424';c.strokeStyle=ri===rounds.length-1?'#9c5cc8':'#38344d';c.lineWidth=1;c.beginPath();c.roundRect(x,y,roundW,boxH,7);c.fill();c.stroke();m.teams.forEach((t,ti)=>{const yy=y+12+ti*26;c.fillStyle=m.winner===t?'#a8f3b6':'#e4dfec';c.font=(m.winner===t?'700':'500')+' 14px Arial';c.fillText((t||'待定').slice(0,25),x+14,yy+11);if(m.winner===t){c.fillStyle='#82e99b';c.fillText('✓',x+roundW-25,yy+11)}});if(ri<rounds.length-1){c.strokeStyle='#4a405c';c.beginPath();c.moveTo(x+roundW,y+boxH/2);c.lineTo(x+roundW+gap,y+boxH/2);c.stroke()}})});const champion=rounds.at(-1)?.[0]?.winner;if(champion){c.fillStyle='#dcb3ff';c.font='700 14px Arial';c.fillText(`♛ 冠军：${champion}`,width-280,height-24)}c.fillStyle='#77738a';c.font='10px Arial';c.fillText(`公平抽签 · SHA-256 校验 ${state.hash?state.hash.slice(0,20):'未锁定'}`,pad,height-22);const a=document.createElement('a');a.download=`${(state.event||'ZZ赛事').replace(/[\\/:*?"<>|]/g,'_')}-${ROUND_NAMES[TEAM_COUNT]}对阵图.png`;a.href=canvas.toDataURL('image/png');a.click()}
-  els.event.addEventListener('input',()=>{state.event=els.event.value;save()});els.import.addEventListener('click',()=>{if(state.locked)return;const incoming=parseBatch(els.batch.value);if(!incoming.length){toast('请先在批量粘贴框中输入队名');return}const vacancies=state.teams.map((x,i)=>x.trim()? -1:i).filter(i=>i>=0),capacity=vacancies.length,imported=Math.min(incoming.length,capacity);for(const name of incoming.slice(0,capacity))state.teams[vacancies.shift()]=name;invalidateDraw();renderTeams();save();els.batch.value='';state.batch='';save();toast(imported<incoming.length?`已导入 ${imported} 支；当前名额上限为 ${TEAM_COUNT} 支`:`已导入 ${imported} 支队伍`)});els.clear.addEventListener('click',()=>{if(state.locked){toast('结果已锁定，无法更改');return}state.teams=Array(TEAM_COUNT).fill('');state.matches=null;state.progress=[];renderTeams();renderBracket();renderLock();setStageMessage('准备开始抽签',roundDescription());save()});els.demo.addEventListener('click',()=>{if(state.locked)return;state.teams=Array.from({length:TEAM_COUNT},(_,i)=>demoTeams[i]||`ZZ 战队 ${String(i+1).padStart(2,'0')}`);invalidateDraw();renderTeams();save();toast('示例战队已载入')});els.draw.addEventListener('click',runDraw);els.confirm.addEventListener('click',confirmLock);els.cancel.addEventListener('click',()=>els.modal.hidden=true);els.modal.addEventListener('click',e=>{if(e.target===els.modal)els.modal.hidden=true});els.export.addEventListener('click',exportBracket);$('refreshRecords').addEventListener('click',loadRecords);
+  els.event.addEventListener('input',()=>{state.event=els.event.value;save()});els.import.addEventListener('click',()=>{if(state.locked)return;const incoming=parseBatch(els.batch.value);if(!incoming.length){toast('请先在批量粘贴框中输入队名');return}const vacancies=state.teams.map((x,i)=>x.trim()? -1:i).filter(i=>i>=0),capacity=vacancies.length,imported=Math.min(incoming.length,capacity);for(const name of incoming.slice(0,capacity))state.teams[vacancies.shift()]=name;invalidateDraw();renderTeams();save();els.batch.value='';state.batch='';save();toast(imported<incoming.length?`已导入 ${imported} 支；当前名额上限为 ${TEAM_COUNT} 支`:`已导入 ${imported} 支队伍`)});els.clear.addEventListener('click',()=>{if(state.locked){toast('结果已锁定，无法更改');return}delete state.source;state.teams=Array(TEAM_COUNT).fill('');state.matches=null;state.progress=[];renderTeams();renderControls();renderBracket();renderLock();setStageMessage('准备开始抽签',roundDescription());save()});els.demo.addEventListener('click',()=>{if(state.locked)return;state.teams=Array.from({length:TEAM_COUNT},(_,i)=>demoTeams[i]||`ZZ 战队 ${String(i+1).padStart(2,'0')}`);invalidateDraw();renderTeams();save();toast('示例战队已载入')});els.draw.addEventListener('click',runDraw);els.confirm.addEventListener('click',confirmLock);els.cancel.addEventListener('click',()=>els.modal.hidden=true);els.modal.addEventListener('click',e=>{if(e.target===els.modal)els.modal.hidden=true});els.export.addEventListener('click',exportBracket);$('refreshRecords').addEventListener('click',loadRecords);
   els.draw.addEventListener('contextmenu',e=>e.preventDefault());
   const lockButton=document.createElement('button');lockButton.className='outline-button';lockButton.textContent='🔒 锁定并公开结果';lockButton.id='lockButton';lockButton.style.margin='0 20px 16px auto';lockButton.hidden=true;els.stagePanel.append(lockButton);lockButton.addEventListener('click',()=>{if(state.matches&&!state.locked)els.modal.hidden=false});
   $('newTournamentBtn').addEventListener('click',startNewTournament);
